@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Create Account</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#0f172a,#1e293b,#312e81);
+}
+
+.register-box{
+    width:400px;
+    padding:35px;
+    background:rgba(255,255,255,0.1);
+    border-radius:20px;
+    backdrop-filter:blur(15px);
+    text-align:center;
+    color:white;
+}
+
+.register-box h1{
+    margin-bottom:20px;
+}
+
+.input-box{
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    border:none;
+    border-radius:10px;
+}
+
+.register-btn{
+    width:100%;
+    padding:12px;
+    margin-top:15px;
+    border:none;
+    border-radius:10px;
+    background:#00c6ff;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+}
+
+.register-btn:hover{
+    transform:scale(1.03);
+}
+</style>
+</head>
+
+<body>
+
+<div class="register-box">
+
+<h1>Create Account</h1>
+
+<input type="email" id="email" class="input-box" placeholder="Email Address">
+
+<input type="password" id="password" class="input-box" placeholder="Password">
+
+<input type="password" id="confirmPassword" class="input-box" placeholder="Confirm Password">
+
+<button class="register-btn" onclick="register()">
+Create Account
+</button>
+
+</div>
+
+<script>
+function register() {
+
+    let email = document.getElementById("email").value;
+    let password = document.getElementById("password").value;
+    let confirmPassword = document.getElementById("confirmPassword").value;
+
+    if (!email.includes("@")) {
+        alert("Please enter a valid email address!");
+        return;
+    }
+
+    if (password !== confirmPassword) {
+        alert("Passwords do not match!");
+        return;
+    }
+
+    alert("Account Created Successfully!");
+}
+</script>
+
+</body>
+</html>

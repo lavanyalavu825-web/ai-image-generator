@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Register</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#0f172a,#1e293b,#312e81);
+    overflow:hidden;
+}
+
+/* animated glowing circles */
+.circle{
+    position:absolute;
+    border-radius:50%;
+    filter:blur(30px);
+    animation:float 6s infinite ease-in-out;
+}
+
+.c1{
+    width:250px;
+    height:250px;
+    background:#00f5ff;
+    top:10%;
+    left:10%;
+}
+
+.c2{
+    width:300px;
+    height:300px;
+    background:#ff00ff;
+    bottom:10%;
+    right:10%;
+}
+
+@keyframes float{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(30px);}
+}
+
+/* register box */
+.box{
+    position:relative;
+    width:350px;
+    padding:35px;
+    background:rgba(255,255,255,0.1);
+    backdrop-filter:blur(20px);
+    border-radius:20px;
+    border:1px solid rgba(255,255,255,0.2);
+    text-align:center;
+    color:white;
+    box-shadow:0 10px 40px rgba(0,0,0,0.4);
+
+    animation:fadeIn 1s ease;
+}
+
+@keyframes fadeIn{
+    from{opacity:0; transform:translateY(40px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+h2{
+    margin-bottom:15px;
+}
+
+/* inputs */
+input{
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    border:none;
+    border-radius:10px;
+    background:rgba(255,255,255,0.15);
+    color:white;
+    outline:none;
+    transition:0.3s;
+}
+
+input:focus{
+    background:rgba(255,255,255,0.25);
+    transform:scale(1.03);
+}
+
+/* button */
+button{
+    width:100%;
+    padding:12px;
+    margin-top:10px;
+    border:none;
+    border-radius:10px;
+    background:linear-gradient(90deg,#00f5ff,#ff00ff);
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.05);
+    box-shadow:0 0 15px #00f5ff;
+}
+
+/* link text */
+small{
+    display:block;
+    margin-top:15px;
+    color:#ddd;
+}
+
+a{
+    color:#00f5ff;
+    text-decoration:none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="circle c1"></div>
+<div class="circle c2"></div>
+
+<div class="box">
+<h2>Create Account 🚀</h2>
+
+<input type="text" id="newUser" placeholder="Username">
+<input type="password" id="newPass" placeholder="Password">
+
+<button onclick="register()">Register</button>
+
+<small>Already have account? <a href="loginpage3.html">Login</a></small>
+</div>
+
+<script>
+function register(){
+    let user = document.getElementById("newUser").value.trim();
+    let pass = document.getElementById("newPass").value.trim();
+
+    if(user === "" || pass === ""){
+        alert("Fill all fields");
+        return;
+    }
+
+    localStorage.setItem("user", user);
+    localStorage.setItem("pass", pass);
+
+    alert("Registration successful!");
+    window.location.href = "loginpage3.html";
+}
+</script>
+
+</body>
+</html>.
